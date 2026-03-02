@@ -1,0 +1,37 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/accountbalance}
+    username: ${DB_USERNAME:appuser}
+    password: ${DB_PASSWORD:apppass}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+
+logging:
+  service:
+    url: https://httpstat.us
+
+exchange:
+  rates:
+    EUR: 1.0
+    USD: 1.08
+    SEK: 11.49
+    GBP: 0.86
+
+api:
+  security:
+    key: ${API_KEY:changeme-dev-key}

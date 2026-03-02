@@ -1,0 +1,10 @@
+# Secrets
+.env
+
+# Build output
+build/
+.gradle/
+
+# IDE
+.idea/
+*.iml
